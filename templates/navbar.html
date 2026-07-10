@@ -1,0 +1,39 @@
+<nav>
+
+    <div class="logo">
+
+        <a href="/">HelpDesk</a>
+
+    </div>
+
+    <ul>
+
+        {% if session.get('user') %}
+
+            <li>
+                Welcome {{ session['user'] }}
+            </li>
+
+            <li>
+                <a href="/logout">Logout</a>
+            </li>
+
+        {% else %}
+
+            <li>
+                <a href="/">Home</a>
+            </li>
+
+            <li>
+                <a href="/login">Login</a>
+            </li>
+
+            <li>
+                <a href="/register">Register</a>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>

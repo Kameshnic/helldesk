@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Create Ticket</h1>
+
+<form action="/create-ticket" method="POST">
+
+    <label>Title</label>
+
+    <input
+        type="text"
+        name="title"
+        placeholder="Enter Ticket Title"
+        required
+    >
+
+    <br><br>
+
+    <label>Description</label>
+
+    <br>
+
+    <textarea
+        name="description"
+        rows="6"
+        cols="60"
+        placeholder="Describe your problem..."
+        required
+    ></textarea>
+
+    <br><br>
+
+    <label>Priority</label>
+
+    <select name="priority">
+
+        <option value="Low">Low</option>
+
+        <option value="Medium">Medium</option>
+
+        <option value="High">High</option>
+
+        <option value="Critical">Critical</option>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Create Ticket
+    </button>
+
+</form>
+
+{% endblock %}

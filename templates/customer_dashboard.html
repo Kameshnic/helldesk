@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Customer Dashboard</h1>
+
+<p>Welcome {{ username }}</p>
+
+<br>
+
+<a href="/create-ticket">
+    <button>Create New Ticket</button>
+</a>
+
+<br><br>
+
+<h2>My Tickets</h2>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+
+        <th>Title</th>
+
+        <th>Priority</th>
+
+        <th>Status</th>
+
+        <th>Assigned Agent</th>
+
+        <th>Action</th>
+
+    </tr>
+
+    {% for ticket in tickets %}
+
+    <tr>
+
+        <td>{{ ticket.title }}</td>
+
+        <td>{{ ticket.priority }}</td>
+
+        <td>{{ ticket.status }}</td>
+
+        <td>{{ ticket.assigned_agent }}</td>
+
+        <td>
+
+            <a href="/ticket/{{ ticket._id }}">
+                View
+            </a>
+
+            |
+
+            <a href="/delete-ticket/{{ ticket._id }}">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0d47a1,#1976d2,#64b5f6);
+    min-height:100vh;
+}
+
+/* Center Container */
+
+.login-page{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:90vh;
+    padding:30px;
+}
+
+/* Login Card */
+
+.form-container{
+
+    width:430px;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+    animation:fadeIn .8s ease;
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* Heading */
+
+.form-container h2{
+
+    text-align:center;
+    color:#1565C0;
+    font-size:34px;
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+    color:#666;
+    margin-bottom:35px;
+    font-size:15px;
+
+}
+
+/* Labels */
+
+label{
+
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    color:#1565C0;
+    font-weight:600;
+
+}
+
+/* Inputs */
+
+input{
+
+    width:100%;
+    padding:15px;
+    border:2px solid #dbe9ff;
+    border-radius:12px;
+    font-size:16px;
+    transition:.3s;
+    outline:none;
+    background:#f8fbff;
+
+}
+
+input:focus{
+
+    border-color:#1976d2;
+    box-shadow:0 0 12px rgba(25,118,210,.25);
+
+}
+
+/* Button */
+
+button{
+
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#1565C0,#42A5F5);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+    box-shadow:0 15px 25px rgba(21,101,192,.35);
+
+}
+
+/* Footer */
+
+.footer{
+
+    margin-top:25px;
+    text-align:center;
+    color:#555;
+
+}
+
+.footer a{
+
+    color:#1565C0;
+    text-decoration:none;
+    font-weight:bold;
+
+}
+
+.footer a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* Divider */
+
+.divider{
+
+    display:flex;
+    align-items:center;
+    margin:25px 0;
+
+}
+
+.divider::before,
+.divider::after{
+
+    content:'';
+    flex:1;
+    height:1px;
+    background:#ddd;
+
+}
+
+.divider span{
+
+    margin:0 12px;
+    color:#777;
+    font-size:14px;
+
+}
+
+/* Responsive */
+
+@media(max-width:500px){
+
+.form-container{
+
+width:100%;
+padding:30px;
+
+}
+
+}
+
+</style>
+
+<div class="login-page">
+
+<div class="form-container">
+
+<h2>🔐 Login</h2>
+
+<p class="subtitle">
+Welcome back! Sign in to access your Help Desk dashboard.
+</p>
+
+<form action="/login" method="POST">
+
+<label>Email Address</label>
+
+<input
+type="email"
+name="email"
+placeholder="Enter your email"
+required
+>
+
+<label>Password</label>
+
+<input
+type="password"
+name="password"
+placeholder="Enter your password"
+required
+>
+
+<button type="submit">
+Sign In
+</button>
+
+</form>
+
+<div class="divider">
+<span>OR</span>
+</div>
+
+<div class="footer">
+
+Don't have an account?
+
+<br><br>
+
+<a href="/register">
+Create a New Account
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

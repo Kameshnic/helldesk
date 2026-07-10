@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background:#f4f8ff;
+}
+
+/* Dashboard Container */
+
+.dashboard{
+    max-width:1400px;
+    margin:auto;
+    padding:40px;
+}
+
+/* Header */
+
+.header{
+    background:linear-gradient(135deg,#1565C0,#42A5F5);
+    color:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    margin-bottom:35px;
+}
+
+.header h1{
+    font-size:38px;
+    margin-bottom:8px;
+}
+
+.header p{
+    font-size:18px;
+    opacity:0.95;
+}
+
+/* Card */
+
+.table-card{
+    background:white;
+    border-radius:20px;
+    box-shadow:0 12px 25px rgba(0,0,0,0.08);
+    overflow:hidden;
+}
+
+/* Section Title */
+
+.section-title{
+    background:#1565C0;
+    color:white;
+    padding:20px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* Table */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#2196F3;
+    color:white;
+}
+
+th{
+    padding:18px;
+    text-align:left;
+    font-size:17px;
+}
+
+td{
+    padding:18px;
+    border-bottom:1px solid #e7eefb;
+    font-size:16px;
+}
+
+tbody tr{
+    transition:.3s;
+}
+
+tbody tr:hover{
+    background:#eef6ff;
+}
+
+/* Priority */
+
+.priority-high{
+    color:#e53935;
+    font-weight:bold;
+}
+
+.priority-medium{
+    color:#fb8c00;
+    font-weight:bold;
+}
+
+.priority-low{
+    color:#43a047;
+    font-weight:bold;
+}
+
+/* Status */
+
+.status{
+    padding:8px 18px;
+    border-radius:30px;
+    color:white;
+    font-weight:bold;
+    display:inline-block;
+}
+
+.open{
+    background:#42A5F5;
+}
+
+.progress{
+    background:#FB8C00;
+}
+
+.closed{
+    background:#43A047;
+}
+
+/* Button */
+
+.view-btn{
+    background:linear-gradient(135deg,#1565C0,#42A5F5);
+    color:white;
+    text-decoration:none;
+    padding:10px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+    display:inline-block;
+}
+
+.view-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(33,150,243,.35);
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+table,
+thead,
+tbody,
+th,
+td,
+tr{
+display:block;
+}
+
+thead{
+display:none;
+}
+
+tr{
+margin:15px;
+border-radius:15px;
+background:white;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+padding:15px;
+}
+
+td{
+border:none;
+position:relative;
+padding-left:50%;
+}
+
+td:before{
+position:absolute;
+left:15px;
+font-weight:bold;
+color:#1565C0;
+}
+
+td:nth-child(1):before{
+content:"Title";
+}
+
+td:nth-child(2):before{
+content:"Priority";
+}
+
+td:nth-child(3):before{
+content:"Status";
+}
+
+td:nth-child(4):before{
+content:"Customer";
+}
+
+td:nth-child(5):before{
+content:"Action";
+}
+
+}
+
+</style>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>🎫 Agent Dashboard</h1>
+        <p>Welcome, <strong>{{ username }}</strong></p>
+    </div>
+
+    <div class="table-card">
+
+        <div class="section-title">
+            Assigned Tickets
+        </div>
+
+        <table>
+
+            <thead>
+
+            <tr>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Customer Email</th>
+                <th>Action</th>
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for ticket in tickets %}
+
+            <tr>
+
+                <td>{{ ticket.title }}</td>
+
+                <td>
+
+                    {% if ticket.priority == "High" %}
+                        <span class="priority-high">🔴 {{ ticket.priority }}</span>
+
+                    {% elif ticket.priority == "Medium" %}
+                        <span class="priority-medium">🟠 {{ ticket.priority }}</span>
+
+                    {% else %}
+                        <span class="priority-low">🟢 {{ ticket.priority }}</span>
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if ticket.status == "Open" %}
+                        <span class="status open">{{ ticket.status }}</span>
+
+                    {% elif ticket.status == "In Progress" %}
+                        <span class="status progress">{{ ticket.status }}</span>
+
+                    {% else %}
+                        <span class="status closed">{{ ticket.status }}</span>
+                    {% endif %}
+
+                </td>
+
+                <td>{{ ticket.customer_email }}</td>
+
+                <td>
+
+                    <a href="/agent/ticket/{{ ticket._id }}" class="view-btn">
+                        View Ticket →
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

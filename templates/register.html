@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Create New Account</h2>
+
+    <form action="/register" method="POST">
+
+        <label>Full Name</label>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <label>Email</label>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+
+        <label>Select Role</label>
+
+        <select name="role" required>
+
+            <option value="">
+                Select Role
+            </option>
+
+            <option value="Customer">
+                Customer
+            </option>
+
+            <option value="Agent">
+                Agent
+            </option>
+
+            <option value="Supervisor">
+                Supervisor
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+    <br>
+
+    <p>
+        Already have an account?
+        <a href="/login">
+            Login Here
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

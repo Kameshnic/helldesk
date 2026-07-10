@@ -1,0 +1,394 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#eef5ff;
+}
+
+/* Container */
+
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* Header */
+
+.header{
+    background:linear-gradient(135deg,#0D47A1,#1976D2,#42A5F5);
+    color:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:40px;
+}
+
+/* Cards */
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    margin-bottom:30px;
+}
+
+/* Section Title */
+
+.section-title{
+    color:#1565C0;
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+/* Ticket Title */
+
+.ticket-title{
+    font-size:30px;
+    color:#0D47A1;
+    margin-bottom:25px;
+}
+
+/* Information Grid */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.info-box{
+    background:#f8fbff;
+    border-left:5px solid #1976D2;
+    padding:18px;
+    border-radius:12px;
+}
+
+.info-box strong{
+    color:#1565C0;
+}
+
+/* Badges */
+
+.badge{
+    display:inline-block;
+    padding:8px 18px;
+    border-radius:30px;
+    color:white;
+    font-weight:bold;
+}
+
+.low{background:#43A047;}
+.medium{background:#FB8C00;}
+.high{background:#E53935;}
+.critical{background:#8E24AA;}
+
+.open{background:#2196F3;}
+.progress{background:#FB8C00;}
+.closed{background:#43A047;}
+
+/* Description */
+
+.description{
+    margin-top:25px;
+    line-height:1.8;
+    color:#555;
+}
+
+/* Comments */
+
+.comment{
+    background:#f8fbff;
+    border-left:5px solid #1976D2;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    transition:.3s;
+}
+
+.comment:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.comment-user{
+    color:#1565C0;
+    font-weight:bold;
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.comment-text{
+    color:#555;
+    line-height:1.7;
+}
+
+/* Textarea */
+
+textarea{
+    width:100%;
+    border:2px solid #d9e7ff;
+    border-radius:12px;
+    padding:18px;
+    resize:vertical;
+    font-size:16px;
+    outline:none;
+}
+
+textarea:focus{
+    border-color:#1976D2;
+    box-shadow:0 0 12px rgba(25,118,210,.2);
+}
+
+/* Buttons */
+
+.buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+.btn{
+    padding:14px 28px;
+    border:none;
+    border-radius:40px;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    text-decoration:none;
+}
+
+.primary{
+    background:linear-gradient(135deg,#1565C0,#42A5F5);
+}
+
+.success{
+    background:linear-gradient(135deg,#2E7D32,#66BB6A);
+}
+
+.danger{
+    background:linear-gradient(135deg,#C62828,#EF5350);
+}
+
+.secondary{
+    background:linear-gradient(135deg,#546E7A,#90A4AE);
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,.18);
+}
+
+@media(max-width:700px){
+
+.buttons{
+flex-direction:column;
+}
+
+.btn{
+text-align:center;
+width:100%;
+}
+
+}
+
+</style>
+
+<div class="container">
+
+<div class="header">
+
+<h1>🎫 Ticket Details</h1>
+
+</div>
+
+<div class="card">
+
+<h2 class="ticket-title">{{ ticket.title }}</h2>
+
+<div class="info-grid">
+
+<div class="info-box">
+
+<strong>Priority</strong>
+
+<br><br>
+
+{% if ticket.priority=="Low" %}
+<span class="badge low">Low</span>
+
+{% elif ticket.priority=="Medium" %}
+<span class="badge medium">Medium</span>
+
+{% elif ticket.priority=="High" %}
+<span class="badge high">High</span>
+
+{% else %}
+<span class="badge critical">Critical</span>
+{% endif %}
+
+</div>
+
+<div class="info-box">
+
+<strong>Status</strong>
+
+<br><br>
+
+{% if ticket.status=="Open" %}
+<span class="badge open">Open</span>
+
+{% elif ticket.status=="In Progress" %}
+<span class="badge progress">In Progress</span>
+
+{% else %}
+<span class="badge closed">Closed</span>
+{% endif %}
+
+</div>
+
+<div class="info-box">
+
+<strong>Customer</strong>
+
+<br><br>
+
+{{ ticket.customer_email }}
+
+</div>
+
+<div class="info-box">
+
+<strong>Assigned Agent</strong>
+
+<br><br>
+
+{% if ticket.assigned_agent %}
+
+{{ ticket.assigned_agent }}
+
+{% else %}
+
+Not Assigned
+
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="description">
+
+<h3 style="color:#1565C0;margin-bottom:15px;">Description</h3>
+
+{{ ticket.description }}
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 class="section-title">💬 Comments</h2>
+
+{% if comments %}
+
+{% for comment in comments %}
+
+<div class="comment">
+
+<div class="comment-user">
+
+👤 {{ comment.user }}
+
+</div>
+
+<div class="comment-text">
+
+{{ comment.message }}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p style="color:#666;">No comments available.</p>
+
+{% endif %}
+
+</div>
+
+<div class="card">
+
+<h2 class="section-title">✍ Add a Comment</h2>
+
+<form action="/ticket/{{ ticket._id }}/comment" method="POST">
+
+<textarea
+name="message"
+rows="6"
+placeholder="Write your comment here..."
+required></textarea>
+
+<div class="buttons">
+
+<button class="btn primary" type="submit">
+
+➕ Add Comment
+
+</button>
+
+</form>
+
+{% if ticket.status != "Closed" %}
+
+<a href="/ticket/{{ ticket._id }}/close" class="btn danger">
+
+🔒 Close Ticket
+
+</a>
+
+{% else %}
+
+<a href="/ticket/{{ ticket._id }}/reopen" class="btn success">
+
+🔓 Reopen Ticket
+
+</a>
+
+{% endif %}
+
+<a href="/" class="btn secondary">
+
+⬅ Back
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
